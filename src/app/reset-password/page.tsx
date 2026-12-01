@@ -1,0 +1,4 @@
+"use client";
+import { useState, type FormEvent } from "react";
+import { createClient } from "@/lib/supabase/client";
+export default function ResetPasswordPage() { const [message,setMessage]=useState(""); async function save(e:FormEvent<HTMLFormElement>){e.preventDefault();const fd=new FormData(e.currentTarget);const password=String(fd.get("password"));const {error}=await createClient().auth.updateUser({password});setMessage(error?error.message:"Password updated. You can now log in.");} return <main className="form-wrap"><section className="form-card"><h1 className="title">Choose a new password</h1><form onSubmit={save}><div className="field"><label htmlFor="password">New password</label><input id="password" name="password" type="password" minLength={8} required /></div><button className="button">Update password</button></form><p className="subtle" role="status">{message}</p></section></main>; }
